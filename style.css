@@ -1,0 +1,366 @@
+/* --- GENEL AYARLAR --- */
+html { scroll-behavior: smooth; }
+* { margin:0; padding:0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7fa; color: #333; line-height: 1.6; }
+.container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+/* --- NAVİGASYON (MENÜ) --- */
+nav { background: #ffffff; padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top:0; z-index: 1000; }
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 800; text-decoration: none; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { text-decoration: none; color: #444; margin-left: 25px; font-weight: 600; transition: 0.3s; }
+.nav-links li a:hover { color: #b21f1f; }
+
+/* --- SİYAH-GECE MAVİSİ HAREKETLİ HERO BÖLÜMÜ --- */
+@keyframes heroGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero {
+    height: 85vh;
+    /* Siyah ve Koyu Lacivert Geçişi (Mavi Yazının Parlaması İçin Karartıldı) */
+    background: linear-gradient(-45deg, #000000, #050a18, #0a1128, #000000);
+    background-size: 400% 400%;
+    animation: heroGradient 10s ease infinite;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* --- KOMPAKT VE İÇ ÇERÇEVELİ VİP CAM KUTU --- */
+.hero-glass-box {
+    background: rgba(255, 255, 255, 0.94) !important; 
+    backdrop-filter: blur(25px) saturate(150%);
+    border-radius: 35px; 
+    
+    /* Dış derinlik gölgesi */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                0 0 0 1px rgba(255, 255, 255, 0.4); 
+    
+    /* Boyut Ayarları: Uzun kenarı kısalttık */
+    max-width: 780px !important; 
+    padding: 60px 40px !important; 
+    
+    border: 1px solid rgba(255, 255, 255, 1);
+    z-index: 2;
+    text-align: center;
+    position: relative;
+    transition: transform 0.4s ease;
+}
+/* --- YENİ ŞIK VİP BUTON (Süreci Öğrenin) --- */
+.btn {
+    background: #b21f1f; /* Kurumsal Kırmızı */
+    color: white !important;
+    padding: 16px 45px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-block;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    box-shadow: 0 10px 20px rgba(178, 31, 31, 0.3); /* Kırmızı yumuşak gölge */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #1a2a6c; /* Üzerine gelince Lacivert */
+    transform: translateY(-5px) scale(1.03); /* Hafif yukarı zıplama ve büyüme */
+    box-shadow: 0 15px 30px rgba(26, 42, 108, 0.4); /* Lacivert gölge */
+    color: white !important;
+}
+/* LACİVERT İÇ ÇERÇEVE (Kalkan Efekti) */
+.hero-glass-box::before {
+    content: '';
+    position: absolute;
+    /* Kenarlardan 12px içeride duran ince lacivert çizgi */
+    top: 12px; left: 12px; right: 12px; bottom: 12px;
+    border: 1px solid rgba(26, 42, 108, 0.3); 
+    border-radius: 25px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Üzerine gelince hafif yükselme */
+.hero-glass-box:hover {
+    transform: translateY(-8px);
+}
+/* Mouse ile üzerine gelince hafifçe sana doğru yükselsin */
+.hero-glass-box:hover {
+    transform: translateY(-8px) scale(1.01);
+}
+
+/* Hero Yazı Renkleri */
+.hero-subtitle { display: block; font-size: 1.1rem; color: #555 !important; letter-spacing: 5px; margin-bottom: 10px; font-weight: 600; }
+.hero-main-title { font-size: 4.5rem !important; font-weight: 900; margin-bottom: 15px; line-height: 1.1; }
+.hero-glass-box p { font-size: 1.2rem; color: #444 !important; margin-bottom: 30px; font-weight: 500; }
+
+/* Marka Renkleri (Sırmalılar Lacivert, Güvenlik Kırmızı) */
+.navy-text { color: #1a2a6c !important; }
+.red-text { color: #b21f1f !important; }
+
+/* --- GEOMETRİK ŞEKİLLER (GÜÇLENDİRİLMİŞ VE PARLAK) --- */
+.shape { 
+    position: absolute; 
+    /* Çizgiler 3px yapıldı ve beyazlık artırıldı */
+    border: 3px solid rgba(255, 255, 255, 0.5); 
+    z-index: 1; 
+    animation: float 18s linear infinite;
+    /* Şekillere hafif neon parlaması eklendi */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.circle { width: 140px; height: 140px; border-radius: 50%; top: 12%; left: 7%; }
+.square { width: 100px; height: 100px; top: 68%; right: 12%; transform: rotate(45deg); }
+.circle-small { width: 65px; height: 65px; border-radius: 50%; bottom: 18%; left: 22%; }
+.triangle { 
+    width: 0; height: 0; 
+    border-left: 55px solid transparent; 
+    border-right: 55px solid transparent; 
+    /* Üçgen çizgisi daha belirgin hale getirildi */
+    border-bottom: 95px solid rgba(255, 255, 255, 0.5); 
+    background: none; 
+    top: 22%; right: 20%; 
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+    /* Tepe noktasında şekiller çok daha net (0.8) görünecek */
+    50% { transform: translateY(-40px) rotate(180deg); opacity: 0.8; } 
+    100% { transform: translateY(0) rotate(360deg); opacity: 0.2; }
+}
+
+/* --- EĞİTİM KARTLARI --- */
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: -50px; position: relative; z-index: 10; }
+.service-card { text-align: center; transition: 0.3s; background: white; padding: 50px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.service-card i { font-size: 50px; color: #b21f1f; margin-bottom: 20px; }
+.service-card:hover { transform: translateY(-10px); }
+.btn-sm { display: inline-block; margin-top: 15px; color: #1a2a6c; font-weight: bold; text-decoration: none; border-bottom: 2px solid #b21f1f; }
+
+/* --- İSTATİSTİK BÖLÜMÜ --- */
+.stats-section { background-color: #f4f7fa; padding: 80px 0; }
+.stats-title h2 { text-align: center; color: #1a2a6c; margin-bottom: 50px; font-size: 2.5rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+.stat-box { background: white; padding: 40px 20px; border-radius: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; }
+.stat-box i { font-size: 45px; color: #b21f1f; margin-bottom: 20px; }
+.stat-box .stat-number { font-size: 35px; font-weight: 800; color: #1a2a6c; }
+
+/* --- İLETİŞİM VE HARİTA --- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.contact-info p { margin-bottom: 15px; font-size: 18px; }
+.contact-info i { color: #b21f1f; margin-right: 10px; }
+
+/* --- WHATSAPP BUTONU --- */
+.smile-wp { position: fixed; bottom: 30px; left: 30px; background: #25d366; color: white; padding: 14px 25px; border-radius: 50px; display: flex; align-items: center; text-decoration: none; font-weight: bold; z-index: 2000; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+/* MOBİL UYUM */
+@media (max-width: 768px) {
+    .services, .contact-grid { grid-template-columns: 1fr; }
+    .hero-main-title { font-size: 2.5rem !important; }
+}
+/* --- RENK SABİTLEME (MORARMA ENGELLEYİCİ) --- */
+
+/* 1. Ana Sayfadaki Büyük Yazı */
+.navy-text, 
+.hero-main-title .navy-text {
+    color: #1a2a6c !important;
+    text-decoration: none !important;
+}
+
+/* 2. Yukarıdaki Menü (Logo) Kısmı */
+.logo, 
+.logo:visited, 
+.logo span {
+    text-decoration: none !important;
+}
+
+.logo {
+    color: #1a2a6c !important; /* SIRMALILAR kısmı */
+}
+
+.logo span {
+    color: #b21f1f !important; /* GÜVENLİK kısmı */
+}
+
+/* 3. Linklerin Genel Davranışı (Tıklansa bile renk değişmesin) */
+a:visited {
+    text-decoration: none;
+}
+
+
+
+/* --- SÜREÇ SAYFASI TAM RENK UYUMU (DİNAMİK DETAY) --- */
+
+.process-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.process-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 25px;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left: 5px solid transparent; /* Çizgi başta gizli */
+}
+
+.process-icon {
+    min-width: 60px;
+    height: 60px;
+    color: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 1. ve 3. ADIMLAR (Lacivert İkon ve Lacivert Detay) */
+.process-item:nth-child(odd) .process-icon {
+    background: #1a2a6c;
+}
+
+.process-item:nth-child(odd):hover {
+    background: #f8faff;
+    border-left: 5px solid #1a2a6c; /* Lacivert detay */
+    transform: translateX(10px);
+}
+
+/* 2. ve 4. ADIMLAR (Kırmızı İkon ve Kırmızı Detay) */
+.process-item:nth-child(even) .process-icon {
+    background: #b21f1f;
+}
+
+.process-item:nth-child(even):hover {
+    background: #fff8f8; /* Hafif kırmızımsı arka plan */
+    border-left: 5px solid #b21f1f; /* Kırmızı detay */
+    transform: translateX(10px);
+}
+
+.process-content h3 {
+    color: #1a2a6c;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.process-content p {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+
+/* --- NAVİGASYON KESİN ÇÖZÜM --- */
+
+/* Menü elemanlarını yan yana düzgünce dizelim */
+.nav-links {
+    display: flex !important;
+    list-style: none !important;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+/* Linklerin altındaki çizgileri ve morarmayı her yerde iptal edelim */
+.navbar a, .navbar a:visited, .navbar a:hover, .navbar a:active {
+    text-decoration: none !important;
+    outline: none !important;
+}
+
+/* LOGO: Sırmalılar (Lacivert) Güvenlik (Kırmızı) Sabitleme */
+.logo .navy-text {
+    color: #1a2a6c !important;
+    font-weight: 800;
+}
+
+.logo .red-text {
+    color: #b21f1f !important;
+    font-weight: 800;
+}
+
+/* Sağdaki Menü Linkleri (Anasayfa, Kurumsal vb.) Rengi */
+.nav-links li a {
+    color: #444 !important; /* Standart gri-siyah arası şık bir renk */
+    margin-left: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #b21f1f !important; /* Üzerine gelince kurumsal kırmızı olsun */
+}
+
+/* Resimdeki o noktaları (bullet points) kaldırmak için */
+.nav-links li {
+    list-style-type: none !important;
+}
+
+
+/* --- KURUMSAL KART TASARIMI --- */
+.corporate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.corp-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    transition: all 0.4s ease;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.card-icon-box {
+    width: 70px;
+    height: 70px;
+    background: #f8faff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #b21f1f;
+    font-size: 28px;
+    transition: 0.3s;
+}
+
+.corp-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(26, 42, 108, 0.1);
+    border-color: #1a2a6c;
+}
+
+.corp-card:hover .card-icon-box {
+    background: #1a2a6c;
+    color: white;
+}
+
+.corp-card h3 {
+    color: #1a2a6c;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.corp-card p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
